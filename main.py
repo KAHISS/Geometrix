@@ -1,5 +1,6 @@
 import argparse
 import csv
+import colorsys
 import math
 import random
 from pathlib import Path
@@ -32,20 +33,13 @@ def positive_integer(value: str) -> int:
     return number
 
 
-def hex_color(value: str) -> tuple[int, int, int]:
-    color = value.removeprefix("#")
-    valid_characters = "0123456789abcdefABCDEF"
-    if len(color) != 6 or any(
-        character not in valid_characters for character in color
-    ):
-        raise argparse.ArgumentTypeError(
-            "use uma cor hexadecimal no formato #RRGGBB"
-        )
-    return (
-        int(color[0:2], 16),
-        int(color[2:4], 16),
-        int(color[4:6], 16),
+def random_fill_color() -> tuple[int, int, int]:
+    red, green, blue = colorsys.hsv_to_rgb(
+        random.random(),
+        random.uniform(0.65, 1.0),
+        random.uniform(0.65, 0.9),
     )
+    return round(red * 255), round(green * 255), round(blue * 255)
 
 
 def regular_polygon(sides: int) -> list[tuple[float, float]]:
@@ -201,7 +195,6 @@ def main() -> None:
     parser.add_argument("--tamanho-max", type=positive_integer, required=True)
     parser.add_argument("--borda-min", type=positive_integer, required=True)
     parser.add_argument("--borda-max", type=positive_integer, required=True)
-    parser.add_argument("--cor", type=hex_color, required=True)
     args = parser.parse_args()
 
     if args.tamanho_min > args.tamanho_max:
@@ -219,6 +212,7 @@ def main() -> None:
         for index in range(1, args.quantidade + 1):
             size = random.randint(args.tamanho_min, args.tamanho_max)
             thickness = random.randint(args.borda_min, args.borda_max)
+            fill_color = random_fill_color()
             image = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), "white")
             draw = ImageDraw.Draw(image)
 
@@ -238,7 +232,7 @@ def main() -> None:
                         center_x + radius,
                         center_y + radius,
                     ),
-                    fill=args.cor,
+                    fill=fill_color,
                     outline="black",
                     width=thickness,
                 )
@@ -246,7 +240,7 @@ def main() -> None:
                 base_vertices, edges = shape_geometry(shape)
                 vertices = position_vertices(base_vertices, size, thickness)
                 if shape == "icosaedro":
-                    draw.polygon(convex_hull(vertices), fill=args.cor)
+                    draw.polygon(convex_hull(vertices), fill=fill_color)
                     for start, end in edges:
                         draw.line(
                             (vertices[start], vertices[end]),
@@ -256,7 +250,7 @@ def main() -> None:
                 else:
                     draw.polygon(
                         vertices,
-                        fill=args.cor,
+                        fill=fill_color,
                         outline="black",
                         width=thickness,
                     )

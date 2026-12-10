@@ -9,15 +9,15 @@ identifica a forma.
 
 ```bash
 uv run main.py <quantidade> --tamanho-min <pixels> --tamanho-max <pixels> \
-	--borda-min <pixels> --borda-max <pixels> --cor <#RRGGBB>
+	--borda-min <pixels> --borda-max <pixels>
 ```
 
 Por exemplo, para gerar 20 imagens de cada forma, com tamanho de 100 a 300
-pixels, borda de 2 a 12 pixels e preenchimento laranja:
+pixels e borda de 2 a 12 pixels, cada uma com preenchimento aleatorio:
 
 ```bash
 uv run main.py 20 --tamanho-min 100 --tamanho-max 300 \
-	--borda-min 2 --borda-max 12 --cor '#FF8800'
+	--borda-min 2 --borda-max 12
 ```
 
 Sao geradas 200 imagens no total, com os prefixos `triangulo`, `quadrado`,
@@ -32,5 +32,5 @@ somado ao limite maximo da borda e a margem de 2 pixels nao pode ultrapassar os
 O arquivo `imagens.csv`, criado na raiz do projeto, registra cada imagem nas
 colunas `arquivo` e `forma`.
 
-Todos os limites devem ser inteiros maiores que zero. A cor deve ser informada
-em hexadecimal como `#RRGGBB`.
+Todos os limites devem ser inteiros maiores que zero. Cada imagem recebe uma cor
+de preenchimento aleatoria de uma paleta vibrante.
